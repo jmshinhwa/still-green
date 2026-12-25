@@ -1,0 +1,15 @@
+{
+  "name": "still-green",
+  "owner": {
+    "name": "Rulestamp",
+    "email": "support@getreadystack.com"
+  },
+  "plugins": [
+    {
+      "name": "still-green",
+      "source": "./still-green",
+      "description": "For people who look after n8n automations for clients. \"What do I pay you for every month?\" Still Green reads each client's own workflows and makes one printed page per client with your agency's name on it: one true thing in plain words, what somebody else switches off and when, one question. No invented hours saved. It also writes the mail, and finds the runs that say Succeeded while somebody gets nothing."
+    }
+  ],
+  "description": "Still Green: what to tell your n8n client"
+}

@@ -1,0 +1,182 @@
+{
+ "name": "Reply to new leads",
+ "nodes": [
+  {
+   "parameters": {},
+   "id": "start",
+   "name": "Start",
+   "type": "n8n-nodes-base.manualTrigger",
+   "typeVersion": 1,
+   "position": [
+    0,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "jsCode": "return [{\"json\":{\"Name\":\"Ann\",\"Email\":\"ann@example.com\"}},{\"json\":{\"Name\":\"Bob\",\"Email\":\"bob@example.com\"}},{\"json\":{\"Name\":\"Cleo\",\"Email\":\"\"}},{\"json\":{\"Name\":\"Dan\",\"Email\":\"dan@example.com\"}},{\"json\":{\"Name\":\"Eve\",\"Email\":\"eve@example.com\"}}];"
+   },
+   "id": "five-customers",
+   "name": "Five customers",
+   "type": "n8n-nodes-base.code",
+   "typeVersion": 2,
+   "position": [
+    220,
+    0
+   ]
+  },
+  {
+   "parameters": {
+    "options": {}
+   },
+   "id": "loop-over-items",
+   "name": "Loop Over Items",
+   "type": "n8n-nodes-base.splitInBatches",
+   "typeVersion": 3,
+   "position": [
+    440,
+    0
+   ]
+  },
+  {
+   "parameters": {},
+   "id": "after-the-loop",
+   "name": "After the loop",
+   "type": "n8n-nodes-base.noOp",
+   "typeVersion": 1,
+   "position": [
+    680,
+    -160
+   ]
+  },
+  {
+   "parameters": {
+    "conditions": {
+     "options": {
+      "version": 2,
+      "leftValue": "",
+      "caseSensitive": true,
+      "typeValidation": "strict"
+     },
+     "combinator": "and",
+     "conditions": [
+      {
+       "id": "c1",
+       "leftValue": "={{ $json.Email }}",
+       "rightValue": "",
+       "operator": {
+        "type": "string",
+        "operation": "notEmpty",
+        "singleValue": true
+       }
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "has-an-email-address",
+   "name": "Has an email address",
+   "type": "n8n-nodes-base.if",
+   "typeVersion": 2.2,
+   "position": [
+    680,
+    40
+   ]
+  },
+  {
+   "parameters": {
+    "assignments": {
+     "assignments": [
+      {
+       "id": "a1",
+       "name": "sent_to",
+       "value": "={{ $json.Email }}",
+       "type": "string"
+      }
+     ]
+    },
+    "options": {}
+   },
+   "id": "reply-goes-out-to",
+   "name": "Reply goes out to",
+   "type": "n8n-nodes-base.set",
+   "typeVersion": 3.4,
+   "position": [
+    920,
+    40
+   ]
+  }
+ ],
+ "connections": {
+  "Start": {
+   "main": [
+    [
+     {
+      "node": "Five customers",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Five customers": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Loop Over Items": {
+   "main": [
+    [
+     {
+      "node": "After the loop",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Has an email address",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Has an email address": {
+   "main": [
+    [
+     {
+      "node": "Reply goes out to",
+      "type": "main",
+      "index": 0
+     }
+    ],
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  },
+  "Reply goes out to": {
+   "main": [
+    [
+     {
+      "node": "Loop Over Items",
+      "type": "main",
+      "index": 0
+     }
+    ]
+   ]
+  }
+ },
+ "pinData": {}
+}

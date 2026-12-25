@@ -1,0 +1,25 @@
+{
+  "name": "still-green",
+  "displayName": "Still Green: what to tell your n8n client",
+  "version": "1.0.0",
+  "description": "For people who look after n8n automations for clients. \"What do I pay you for every month?\" Still Green reads each client's own workflows and makes one printed page per client with your agency's name on it: one true thing in plain words, what somebody else switches off and when, one question. No invented hours saved. It also writes the mail, and finds the runs that say Succeeded while somebody gets nothing.",
+  "author": {
+    "name": "Rulestamp",
+    "email": "support@getreadystack.com"
+  },
+  "license": "MIT",
+  "keywords": [
+    "n8n",
+    "client report",
+    "automation agency",
+    "retainer",
+    "workflow audit",
+    "silent failure",
+    "gpt-4o shutdown",
+    "ai agent"
+  ],
+  "repository": "https://github.com/jmshinhwa/still-green",
+  "documentationUrl": "https://github.com/jmshinhwa/still-green#readme",
+  "privacyPolicyUrl": "https://github.com/jmshinhwa/still-green/blob/main/still-green/PRIVACY.md",
+  "supportUrl": "https://github.com/jmshinhwa/still-green/issues"
+}
